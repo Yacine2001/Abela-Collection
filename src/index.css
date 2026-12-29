@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ivory text-charcoal font-sans antialiased;
+  margin: 0;
+}
+
+/* Language-driven typography */
+html[dir='rtl'] body {
+  font-family: 'Tajawal', 'Amiri', sans-serif;
+}
+html[dir='ltr'] body {
+  font-family: 'Jost', system-ui, sans-serif;
+}
+.font-display {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+/* LTR lock for prices/numbers when inside Arabic (RTL) context */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Hide scrollbars (horizontal chip rails) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bottom nav safe area */
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+}
+
+/* Glass bottom navigation */
+.glass {
+  background: rgba(251, 249, 244, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+/* Selected color swatch ring */
+.swatch-active {
+  box-shadow: 0 0 0 2px #fbf9f4, 0 0 0 4px #16140f;
+}
+
+/* Thin gold divider */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8c49a, transparent);
+}
+
+/* Smooth image hover zoom */
+.img-zoom {
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c2a35a;
+  outline-offset: 2px;
+}
+
+/* Range input minimal */
+input[type='range'] {
+  accent-color: #c2a35a;
+}
+
+/* Hide number input spinners where used */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Modal scroll lock helper */
+.scroll-lock {
+  overflow: hidden;
+}
