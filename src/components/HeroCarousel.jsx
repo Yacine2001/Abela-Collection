@@ -1,0 +1,147 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { useStore } from '../store'
+import { useNavigate } from 'react-router-dom'
+import { SmartImage, IconChevronLeft, IconChevronRight, IsolatedText } from './ui'
+
+export default function HeroCarousel() {
+  const { state } = useStore()
+  const lang = state.lang
+  const banners = [...state.banners].sort((a, b) => a.order - b.order)
+  const [idx, setIdx] = useState(0)
+  const idxRef = useRef(0)
+  const count = banners.length
+  const trackRef = useRef(null)
+  const navigate = useNavigate()
+
+  const normalize = (n) => (count ? ((n % count) + count) % count : 0)
+  const scrollTo = (n) => {
+    const el = trackRef.current
+    if (!el || !count) return
+    el.scrollTo({ left: normalize(n) * el.clientWidth, behavior: 'smooth' })
+  }
+  const go = (n) => {
+    const next = normalize(n)
+    idxRef.current = next
+    setIdx(next)
+    scrollTo(next)
+  }
+
+  const goCategory = (link = '#/') => {
+    if (/^https?:\/\//.test(link)) {
+      window.open(link, '_blank', 'noopener,noreferrer')
+      return
+    }
+    if (link === '#/favorites' || link === '#/cart' || link === '#/admin') {
+      navigate(link.slice(1))
+      return
+    }
+    let id = 'all'
+    if (link === '#new' || link === '#/?category=new' || link === '#cat_nouv') id = 'new'
+    else if (link.startsWith('#cat_')) id = link.slice(1)
+    else if (link.includes('category=')) {
+      id = new URLSearchParams(link.split('?')[1] || '').get('category') || 'all'
+    }
+    navigate(id === 'all' ? '/' : `/?category=${encodeURIComponent(id)}`)
+  }
+
+  useEffect(() => {
+    if (count <= 1) return
+    const id = setInterval(() => go(idxRef.current + 1), 5500)
+    return () => clearInterval(id)
+  }, [count])
+
+  useEffect(() => {
+    if (idx >= count) {
+      idxRef.current = 0
+      setIdx(0)
+      scrollTo(0)
+    }
+  }, [count, idx])
+
+  if (count === 0) return null
+
+  const onScroll = () => {
+    const el = trackRef.current
+    if (!el || !el.clientWidth) return
+    const i = Math.round(el.scrollLeft / el.clientWidth)
+    if (i >= 0 && i < count && i !== idxRef.current) {
+      idxRef.current = i
+      setIdx(i)
+    }
+  }
+
+  return (
+    <section className="relative">
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        dir="ltr"
+        className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory"
+        style={{ scrollSnapType: 'x mandatory' }}
+      >
+        {banners.map((b) => (
+          <div key={b.id} className="relative w-full shrink-0 snap-center h-[58vh] min-h-[380px] max-h-[640px]">
+            <SmartImage
+              src={b.image}
+              alt={lang === 'ar' ? b.titleAR : b.titleFR}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent" />
+            <div className="absolute inset-0 flex items-end">
+              <div
+                dir={lang === 'ar' ? 'rtl' : 'ltr'}
+                className="px-6 sm:px-12 pb-14 sm:pb-20 max-w-xl text-ivory text-left rtl:text-right"
+              >
+                <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-tight mb-2">
+                  <IsolatedText>{lang === 'ar' ? b.titleAR : b.titleFR}</IsolatedText>
+                </h2>
+                <p className="text-sm sm:text-base text-ivory/85 mb-5">
+                  <IsolatedText>{lang === 'ar' ? b.subAR : b.subFR}</IsolatedText>
+                </p>
+                <a
+                  href={b.link || '#/'}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    goCategory(b.link)
+                  }}
+                  className="inline-block bg-ivory text-charcoal font-sans text-sm tracking-wide px-6 py-3 rounded-full hover:bg-white transition-colors"
+                >
+                  <IsolatedText>{lang === 'ar' ? b.ctaAR : b.ctaFR}</IsolatedText>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {count > 1 && (
+        <>
+          <button
+            onClick={() => go(idxRef.current - 1)}
+            className="absolute ltr:left-3 rtl:right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur flex items-center justify-center text-charcoal hover:bg-ivory"
+            aria-label="Previous"
+          >
+            <IconChevronLeft size={20} className="rtl:-scale-x-100" />
+          </button>
+          <button
+            onClick={() => go(idxRef.current + 1)}
+            className="absolute ltr:right-3 rtl:left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur flex items-center justify-center text-charcoal hover:bg-ivory"
+            aria-label="Next"
+          >
+            <IconChevronRight size={20} className="rtl:-scale-x-100" />
+          </button>
+          <div className="absolute bottom-5 inset-x-0 flex justify-center gap-2" dir="ltr">
+            {banners.map((b, i) => (
+              <button
+                key={b.id}
+                onClick={() => go(i)}
+                className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-7 bg-ivory' : 'w-2.5 bg-ivory/50'}`}
+                aria-label={`Slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
