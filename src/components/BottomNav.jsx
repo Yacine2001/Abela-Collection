@@ -25,7 +25,11 @@ export default function BottomNav() {
       {({ isActive }) => (
         <>
           <span className="relative">
-            <Icon size={23} />
+            <Icon
+              size={23}
+              filled={Icon === IconHeart && favCount > 0}
+              className={Icon === IconHeart ? `w-5 h-5 shrink-0 ${favCount > 0 ? 'text-[#5E1F2A]' : 'text-charcoal'}` : undefined}
+            />
             {count > 0 && (
               <span dir="ltr" className="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-charcoal text-ivory text-[10px] font-semibold flex items-center justify-center ltr-num">
                 {count}

@@ -67,6 +67,21 @@ html[dir='ltr'] body {
   background: linear-gradient(90deg, transparent, #d8c49a, transparent);
 }
 
+/* Gentle favorite-heart feedback */
+.heart-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heart-pop 280ms ease-out;
+}
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop { animation: none; }
+}
+
 /* Smooth image hover zoom */
 .img-zoom {
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
