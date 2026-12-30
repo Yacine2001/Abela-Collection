@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../store'
 import { t } from '../i18n'
 import { Logo, IconGlobe, IconHeart, IconCart, IconAdmin } from './ui'
+import NavigationMenu from './NavigationMenu'
 
 export default function Header() {
   const { state, toggleLang } = useStore()
@@ -19,6 +20,10 @@ export default function Header() {
           <Logo className="mix-blend-multiply" />
         </Link>
 
+        <div className="flex min-w-0 flex-1 items-center justify-end px-2 lg:justify-center">
+          <NavigationMenu />
+        </div>
+
         <div className="flex items-center gap-1.5 sm:gap-3">
           {/* Language switch */}
           <button
@@ -32,7 +37,7 @@ export default function Header() {
           </button>
 
           {/* Desktop actions */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 lg:hidden">
             <Link
               to="/favorites"
               className="relative p-2 rounded-full hover:bg-cream transition-colors"

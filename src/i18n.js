@@ -10,6 +10,13 @@ export const STR = {
     nav_favorites: 'Mes Favoris',
     nav_cart: 'Panier',
     nav_admin: 'Admin',
+    nav_menu: 'Menu',
+    nav_open_menu: 'Ouvrir le menu',
+    nav_close_menu: 'Fermer le menu',
+    nav_sections: 'Sections / Navigation',
+    nav_atelier: 'Abela Atelier',
+    nav_categories: 'Catégories',
+    nav_contact: 'Contact & Réseaux',
     lang_label: 'Langue',
     switch_to_ar: 'العربية',
     switch_to_fr: 'Français',
@@ -186,6 +193,13 @@ export const STR = {
     nav_favorites: 'المفضلة',
     nav_cart: 'السلة',
     nav_admin: 'الإدارة',
+    nav_menu: 'القائمة',
+    nav_open_menu: 'فتح القائمة',
+    nav_close_menu: 'إغلاق القائمة',
+    nav_sections: 'الأقسام / التنقل',
+    nav_atelier: 'أتيليه أبيلا',
+    nav_categories: 'الفئات',
+    nav_contact: 'التواصل',
     lang_label: 'اللغة',
     switch_to_ar: 'العربية',
     switch_to_fr: 'Français',
@@ -354,6 +368,11 @@ export const STR = {
     toast_updated: 'تم التحديث',
     search: 'بحث',
   },
+}
+
+export const ANNOUNCEMENT_TEXT = {
+  fr: 'Livraison 58 wilayas 🇩🇿 & Europe 🇪🇺  •  Échange de taille sous 24h sur Alger  •  Aucun remboursement  •  Créé par Abela Asma  •  0542034801',
+  ar: 'توصيل 58 ولاية 🇩🇿 وأوروبا 🇪🇺  •  تغيير المقاس خلال 24 ساعة في الجزائر العاصمة  •  لا يوجد استرجاع للمبلغ  •  من تصميم أسماء أبيلا  •  0542034801',
 }
 
 export function t(lang, key) {

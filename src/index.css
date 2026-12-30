@@ -115,3 +115,37 @@ input[type='number']::-webkit-inner-spin-button {
 .scroll-lock {
   overflow: hidden;
 }
+
+/* Keep the drawer visible long enough to finish its slide-out transition. */
+.navigation-drawer-layer {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+.navigation-drawer-layer[data-open='false'] {
+  visibility: hidden;
+  transition: visibility 0s linear 300ms;
+}
+
+/* Continuous announcement marquee */
+.announcement-marquee {
+  animation: announcement-marquee 25s linear infinite;
+  will-change: transform;
+}
+.announcement-marquee-wrap[dir='rtl'] .announcement-marquee {
+  animation-name: announcement-marquee-rtl;
+}
+.announcement-marquee-wrap:hover .announcement-marquee,
+.announcement-marquee-wrap:focus-within .announcement-marquee {
+  animation-play-state: paused;
+}
+@keyframes announcement-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes announcement-marquee-rtl {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee { animation: none; }
+}

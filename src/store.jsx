@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { mulberry32, addDays, uid } from './utils'
-import { WILAYAS } from './i18n'
+import { ANNOUNCEMENT_TEXT, WILAYAS } from './i18n'
 
 const KEY = 'abela_state_v1'
 
@@ -145,6 +145,11 @@ const PRODUCT_PHOTOS = {
 }
 
 const STATE_VERSION = 2
+
+const LEGACY_ANNOUNCEMENT = {
+  fr: '✦ Livraison 58 wilayas 🇩🇿 & Europe 🇪🇺 · Aucun remboursement, échange de taille sous 24h sur Alger · WhatsApp 0542 03 48 01',
+  ar: '✦ توصيل 58 ولاية 🇩🇿 و أوروبا 🇪🇺 · لا يوجد استرداد للمال، استبدال المقاس خلال 24 ساعة في مدينة الجزائر · واتساب 0542 03 48 01',
+}
 
 function photoFor(productId, colorId, fallback) {
   const filename = PRODUCT_PHOTOS[productId]?.[colorId]
@@ -306,10 +311,7 @@ function buildSeed() {
   return {
     version: STATE_VERSION,
     lang: 'fr',
-    announcement: {
-      fr: '✦ Livraison 58 wilayas 🇩🇿 & Europe 🇪🇺 · Aucun remboursement, échange de taille sous 24h sur Alger · WhatsApp 0542 03 48 01',
-      ar: '✦ توصيل 58 ولاية 🇩🇿 و أوروبا 🇪🇺 · لا يوجد استرداد للمال، استبدال المقاس خلال 24 ساعة في مدينة الجزائر · واتساب 0542 03 48 01',
-    },
+    announcement: { ...ANNOUNCEMENT_TEXT },
     atelier: { ...ATELIER_DEFAULT },
     banners: BANNERS,
     categories: CATEGORIES,
@@ -337,13 +339,18 @@ function normalizeState(parsed) {
       reviews: Array.isArray(product.reviews) ? product.reviews : [],
     }
   })
+  const announcement = {
+    fr: parsed.announcement?.fr || ANNOUNCEMENT_TEXT.fr,
+    ar: parsed.announcement?.ar || ANNOUNCEMENT_TEXT.ar,
+  }
+  // Refresh the original seed copy without overwriting owner-edited announcements.
+  if (announcement.fr === LEGACY_ANNOUNCEMENT.fr) announcement.fr = ANNOUNCEMENT_TEXT.fr
+  if (announcement.ar === LEGACY_ANNOUNCEMENT.ar) announcement.ar = ANNOUNCEMENT_TEXT.ar
+
   return {
     ...parsed,
     activeProduct: null,
-    announcement: {
-      fr: parsed.announcement?.fr || '',
-      ar: parsed.announcement?.ar || '',
-    },
+    announcement,
     atelier: {
       ...ATELIER_DEFAULT,
       ...(parsed.atelier || {}),
