@@ -64,12 +64,16 @@ export default function ProductCard({ product, colorFilter, onOpen, onToggleFav,
       {/* Image carousel */}
       <div className="relative overflow-hidden rounded-sm">
         {hasSale && (
-          <span dir="ltr" className="absolute top-2.5 ltr:left-2.5 rtl:right-2.5 z-10 bg-charcoal text-ivory text-[11px] font-sans tracking-wide px-2 py-1 ltr-num rounded-sm">
+          <span
+            dir="ltr"
+            style={{ unicodeBidi: 'isolate' }}
+            className="absolute top-2.5 start-2.5 z-10 w-fit max-w-max inline-flex items-center justify-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-medium tracking-wide leading-none shadow-sm"
+          >
             -{pct}%
           </span>
         )}
         {product.isNew && !hasSale && (
-          <span className="absolute top-2.5 ltr:left-2.5 rtl:right-2.5 z-10 bg-gold text-charcoal text-[11px] font-sans px-2 py-1 rounded-sm">
+          <span className="absolute top-2.5 start-2.5 z-10 bg-gold text-charcoal text-[11px] font-sans px-2 py-1 rounded-sm">
             {t(lang, 'card_new')}
           </span>
         )}
@@ -84,7 +88,7 @@ export default function ProductCard({ product, colorFilter, onOpen, onToggleFav,
             e.stopPropagation()
             onToggleFav(product.id)
           }}
-          className="absolute top-2.5 ltr:right-2.5 rtl:left-2.5 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-sm shadow-sm text-charcoal hover:bg-white transition-colors"
+          className="absolute top-2.5 end-2.5 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-sm shadow-sm text-charcoal hover:bg-white transition-colors"
           aria-label={t(lang, 'nav_favorites')}
           aria-pressed={isFav}
         >

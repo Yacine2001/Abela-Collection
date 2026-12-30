@@ -136,7 +136,11 @@ export default function ProductDetail() {
           <div>
             <div className="relative overflow-hidden rounded-sm bg-cream">
               {hasSale && (
-                <span dir="ltr" className="absolute top-3 ltr:left-3 rtl:right-3 z-10 bg-charcoal text-ivory text-xs font-sans px-2.5 py-1 ltr-num rounded-sm">
+                <span
+                  dir="ltr"
+                  style={{ unicodeBidi: 'isolate' }}
+                  className="absolute top-2.5 start-2.5 z-10 w-fit max-w-max inline-flex items-center justify-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-medium tracking-wide leading-none shadow-sm"
+                >
                   -{pct}%
                 </span>
               )}
