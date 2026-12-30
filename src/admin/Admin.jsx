@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store'
 import { t } from '../i18n'
-import { IconArrowLeft, IconGlobe, toast } from '../components/ui'
+import { IconArrowLeft, IconGlobe, Logo, toast } from '../components/ui'
 import AdminDashboard from './AdminDashboard'
 import AdminCatalogue from './AdminCatalogue'
 import AdminBanners from './AdminBanners'
@@ -23,11 +23,14 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-ivory">
       <div className="sticky top-0 z-40 bg-charcoal text-ivory">
-        <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
           <Link to="/" aria-label={t(lang, 'admin_back_store')} className="flex items-center gap-1.5 text-sm hover:text-gold shrink-0">
             <IconArrowLeft size={18} className="rtl:-scale-x-100" /> <span className="hidden sm:inline">{t(lang, 'admin_back_store')}</span>
           </Link>
-          <span className="font-display text-lg hidden sm:block">{t(lang, 'admin_title')}</span>
+          <Link to="/" aria-label="ABELA Collection" className="flex items-center gap-2 shrink-0">
+            <Logo imageClassName="h-10 md:h-12 w-auto object-contain" className="rounded-full bg-white" />
+            <span className="font-display text-lg hidden lg:block">{t(lang, 'admin_title')}</span>
+          </Link>
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={toggleLang}

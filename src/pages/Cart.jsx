@@ -74,17 +74,17 @@ export default function Cart() {
     <div className="pb-24 md:pb-12 max-w-3xl mx-auto px-4 mt-8 min-h-[60vh]">
       <h1 className="font-display text-3xl text-charcoal mb-6">{t(lang, 'cart_title')}</h1>
 
-      <div className="space-y-4">
-        {lines.map((l) => {
-          const price = l.product.salePrice > 0 ? l.product.salePrice : l.product.originalPrice
-          return (
+        <div className="space-y-4">
+          {lines.map((l) => {
+            const price = l.product.salePrice > 0 ? l.product.salePrice : l.product.originalPrice
+            const image = l.product.images?.find((item) => item.color === l.color)?.url || l.product.baseImage
+            return (
             <div key={l.key} className="flex gap-4 bg-ivory border border-sand rounded-lg p-3">
               <div className="w-20 h-24 shrink-0 rounded-sm overflow-hidden bg-cream">
                 <SmartImage
-                  src={l.product.baseImage}
+                  src={image}
                   alt=""
                   className="w-full h-full object-cover"
-                  style={{ filter: colorOf(l.color).filter }}
                 />
               </div>
               <div className="flex-1 min-w-0">

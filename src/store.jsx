@@ -106,36 +106,102 @@ function img(productId, colorId, url) {
 }
 
 const PRODUCT_DEFS = [
-  { id: 'p1', cat: 'cat_caftan', isNew: false, fr: 'Caftan Zahra', ar: 'قفطان زهرة', original: 12500, sale: 9900, colors: ['ivoire', 'bleu', 'rose'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'p1.jpg', descFR: 'Caftan brodé main en dentelle ivoire, finitions haute couture.', descAR: 'قفطان مطرز يدوياً من الدانتيل العاجي، لمسات هوت كوتور.' },
-  { id: 'p2', cat: 'cat_caftan', isNew: true, fr: 'Caftan Lalla', ar: 'قفطان للا', original: 15000, sale: 0, colors: ['vert', 'noir', 'champagne'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], stock: 'in', img: 'p2.jpg', descFR: 'Caftan velours vert émeraude avec ceinture dorée.', descAR: 'قفطان مخمل أخضر زمردي مع حزام ذهبي.' },
-  { id: 'p3', cat: 'cat_soiree', isNew: false, fr: 'Robe de Soirée Étoile', ar: 'فستان سهرة إيتوال', original: 18000, sale: 14500, colors: ['noir', 'rouge', 'champagne'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'p3.jpg', descFR: 'Robe longue noire, dos nu et fentes élégantes.', descAR: 'فستان طويل أسود، ظهر مكشوف وفتحات أنيقة.' },
-  { id: 'p4', cat: 'cat_robe', isNew: true, fr: 'Robe Sirène Lumière', ar: 'فستان سيرين لوميير', original: 16500, sale: 0, colors: ['bleu', 'ivoire', 'bordeaux'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'p4.jpg', descFR: 'Robe moulante bleu nuit, sequins discrets.', descAR: 'فستان ملتصق أزرق ليلي، ترتر خفيف.' },
-  { id: 'p5', cat: 'cat_abaya', isNew: false, fr: 'Abaya Nour', ar: 'عباية نور', original: 9800, sale: 0, colors: ['beige', 'noir', 'gris'], sizes: ['Taille Unique'], stock: 'in', img: 'p5.jpg', descFR: 'Abaya ouverte beige, doublure confortable.', descAR: 'عباية مفتوحة بيج، بطانة مريحة.' },
-  { id: 'p6', cat: 'cat_abaya', isNew: true, fr: 'Set Sahra', ar: 'بدلة صحراء', original: 13200, sale: 10900, colors: ['champagne', 'terracotta', 'vert_sauge'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'p6.jpg', descFR: 'Deux-pièces satin champagne, jupe fluide.', descAR: 'بدلة ساتان شامبانيا، تنورة منسدلة.' },
-  { id: 'p7', cat: 'cat_caftan', isNew: false, fr: 'Kaftan Amande', ar: 'قفطان أمال', original: 17000, sale: 0, colors: ['bordeaux', 'noir', 'prune'], sizes: ['M', 'L', 'XL'], stock: 'out', img: 'p7.jpg', descFR: 'Kaftan velours bordeaux, broderie ton sur ton.', descAR: 'قفطان مخمل بوردو، تطريز متناغم.' },
-  { id: 'p8', cat: 'cat_robe', isNew: true, fr: 'Robe Princesse Layla', ar: 'فستان الأميرة ليلى', original: 19500, sale: 0, colors: ['rose', 'ivoire', 'bleu_ciel'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'p8.jpg', descFR: 'Robe tulle rose, jupe volumineuse de princesse.', descAR: 'فستان تول وردي، تنورة أميرية متألقة.' },
-  { id: 'p9', cat: 'cat_abaya', isNew: false, fr: 'Abaya Moderne Yasmine', ar: 'عباية ياسمين الحديثة', original: 11000, sale: 0, colors: ['navy', 'beige', 'noir'], sizes: ['Taille Unique'], stock: 'in', img: 'p9.jpg', descFR: 'Abaya moderne navy, coupe structurée.', descAR: 'عباية كحلي حديثة، قصة منظمة.' },
-  { id: 'p10', cat: 'cat_soiree', isNew: true, fr: 'Caftan Mariée Amira', ar: 'قفطان العروس أميرة', original: 22000, sale: 18000, colors: ['blanc', 'ivoire', 'argent'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], stock: 'in', img: 'p10.jpg', descFR: 'Caftan de mariée perle, strass et dentelle.', descAR: 'قفطان عروس لؤلؤي، ترتر ودانتيل.' },
+  { id: 'p1', cat: 'cat_caftan', isNew: false, fr: 'Caftan Zahra', ar: 'قفطان زهرة', original: 12500, sale: 9900, colors: ['ivoire', 'bleu', 'rose'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'catalog/p1-ivoire.jpg', descFR: 'Caftan brodé main en dentelle ivoire, finitions haute couture.', descAR: 'قفطان مطرز يدوياً من الدانتيل العاجي، لمسات هوت كوتور.' },
+  { id: 'p2', cat: 'cat_caftan', isNew: true, fr: 'Caftan Lalla', ar: 'قفطان للا', original: 15000, sale: 0, colors: ['vert', 'noir', 'champagne'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], stock: 'in', img: 'catalog/p2-vert.jpg', descFR: 'Caftan velours vert émeraude avec ceinture dorée.', descAR: 'قفطان مخمل أخضر زمردي مع حزام ذهبي.' },
+  { id: 'p3', cat: 'cat_soiree', isNew: false, fr: 'Robe de Soirée Étoile', ar: 'فستان سهرة إيتوال', original: 18000, sale: 14500, colors: ['noir', 'rouge', 'champagne'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'catalog/p3-noir.jpg', descFR: 'Robe longue noire, dos nu et fentes élégantes.', descAR: 'فستان طويل أسود، ظهر مكشوف وفتحات أنيقة.' },
+  { id: 'p4', cat: 'cat_robe', isNew: true, fr: 'Robe Sirène Lumière', ar: 'فستان سيرين لوميير', original: 16500, sale: 0, colors: ['bleu', 'ivoire', 'bordeaux'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'catalog/p4-bleu.jpg', descFR: 'Robe moulante bleu nuit, sequins discrets.', descAR: 'فستان ملتصق أزرق ليلي، ترتر خفيف.' },
+  { id: 'p5', cat: 'cat_abaya', isNew: false, fr: 'Abaya Nour', ar: 'عباية نور', original: 9800, sale: 0, colors: ['beige', 'noir', 'gris'], sizes: ['Taille Unique'], stock: 'in', img: 'catalog/p5-beige.jpg', descFR: 'Abaya ouverte beige, doublure confortable.', descAR: 'عباية مفتوحة بيج، بطانة مريحة.' },
+  { id: 'p6', cat: 'cat_abaya', isNew: true, fr: 'Set Sahra', ar: 'بدلة صحراء', original: 13200, sale: 10900, colors: ['champagne', 'terracotta', 'vert_sauge'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'catalog/p6-champagne.jpg', descFR: 'Deux-pièces satin champagne, jupe fluide.', descAR: 'بدلة ساتان شامبانيا، تنورة منسدلة.' },
+  { id: 'p7', cat: 'cat_caftan', isNew: false, fr: 'Kaftan Amande', ar: 'قفطان أمال', original: 17000, sale: 0, colors: ['bordeaux', 'noir', 'prune'], sizes: ['M', 'L', 'XL'], stock: 'out', img: 'catalog/p7-bordeaux.jpg', descFR: 'Kaftan velours bordeaux, broderie ton sur ton.', descAR: 'قفطان مخمل بوردو، تطريز متناغم.' },
+  { id: 'p8', cat: 'cat_robe', isNew: true, fr: 'Robe Princesse Layla', ar: 'فستان الأميرة ليلى', original: 19500, sale: 0, colors: ['rose', 'ivoire', 'bleu_ciel'], sizes: ['S', 'M', 'L', 'XL'], stock: 'in', img: 'catalog/p8-rose.jpg', descFR: 'Robe tulle rose, jupe volumineuse de princesse.', descAR: 'فستان تول وردي، تنورة أميرية متألقة.' },
+  { id: 'p9', cat: 'cat_abaya', isNew: false, fr: 'Abaya Moderne Yasmine', ar: 'عباية ياسمين الحديثة', original: 11000, sale: 0, colors: ['navy', 'beige', 'noir'], sizes: ['Taille Unique'], stock: 'in', img: 'catalog/p9-navy.jpg', descFR: 'Abaya moderne navy, coupe structurée.', descAR: 'عباية كحلي حديثة، قصة منظمة.' },
+  { id: 'p10', cat: 'cat_soiree', isNew: true, fr: 'Caftan Mariée Amira', ar: 'قفطان العروس أميرة', original: 22000, sale: 18000, colors: ['blanc', 'ivoire', 'argent'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], stock: 'in', img: 'catalog/p10-blanc.jpg', descFR: 'Caftan de mariée perle, strass et dentelle.', descAR: 'قفطان عروس لؤلؤي، ترتر ودانتيل.' },
 ]
 
+// One real editorial photograph per product colour. These are deliberately
+// separate files: no CSS tint, gradient, or duplicated colour slide is used.
+const PRODUCT_PHOTOS = {
+  p1: { ivoire: 'p1-ivoire.jpg', bleu: 'p1-bleu.jpg', rose: 'p1-rose.jpg' },
+  p2: { vert: 'p2-vert.jpg', noir: 'p2-noir.jpg', champagne: 'p2-champagne.jpg' },
+  p3: { noir: 'p3-noir.jpg', rouge: 'p3-rouge.jpg', champagne: 'p3-champagne.jpg' },
+  p4: { bleu: 'p4-bleu.jpg', ivoire: 'p4-ivoire.jpg', bordeaux: 'p4-bordeaux.webp' },
+  p5: { beige: 'p5-beige.jpg', noir: 'p5-noir.jpg', gris: 'p5-gris.jpg' },
+  p6: { champagne: 'p6-champagne.jpg', terracotta: 'p6-terracotta.jpg', vert_sauge: 'p6-vert_sauge.jpg' },
+  p7: { bordeaux: 'p7-bordeaux.jpg', noir: 'p7-noir.jpg', prune: 'p7-prune.jpg' },
+  p8: { rose: 'p8-rose.jpg', ivoire: 'p8-ivoire.jpg', bleu_ciel: 'p8-bleu_ciel.jpg' },
+  p9: { navy: 'p9-navy.jpg', beige: 'p9-beige.jpg', noir: 'p9-noir.jpg' },
+  p10: { blanc: 'p10-blanc.jpg', ivoire: 'p10-ivoire.jpg', argent: 'p10-argent.jpg' },
+}
+
+const STATE_VERSION = 2
+
+function photoFor(productId, colorId, fallback) {
+  const filename = PRODUCT_PHOTOS[productId]?.[colorId]
+  return filename ? `/images/catalog/${filename}` : fallback
+}
+
 function buildProducts() {
-  return PRODUCT_DEFS.map((d) => ({
-    id: d.id,
-    categoryId: d.cat,
-    isNew: d.isNew,
-    nameFR: d.fr,
-    nameAR: d.ar,
-    descFR: d.descFR,
-    descAR: d.descAR,
-    originalPrice: d.original,
-    salePrice: d.sale,
-    colors: d.colors,
-    sizes: d.sizes,
-    stock: d.stock,
-    baseImage: `/images/${d.img}`,
-    images: d.colors.map((c) => img(d.id, c, `/images/${d.img}`)),
-    reviews: (REVIEWS[d.id] || []).map((r) => ({ ...r })),
-  }))
+  return PRODUCT_DEFS.map((d) => {
+    const images = d.colors.map((color) =>
+      img(d.id, color, photoFor(d.id, color, `/images/${d.img}`))
+    )
+    return {
+      id: d.id,
+      categoryId: d.cat,
+      isNew: d.isNew,
+      nameFR: d.fr,
+      nameAR: d.ar,
+      descFR: d.descFR,
+      descAR: d.descAR,
+      originalPrice: d.original,
+      salePrice: d.sale,
+      colors: d.colors,
+      sizes: d.sizes,
+      stock: d.stock,
+      baseImage: images[0]?.url || `/images/${d.img}`,
+      images,
+      reviews: (REVIEWS[d.id] || []).map((r) => ({ ...r })),
+    }
+  })
+}
+
+// Upgrade only obsolete image URLs. In particular, never replace a saved
+// product's colours or gallery: admin edits and custom products must survive.
+function migrateLegacyImages(state) {
+  const products = (Array.isArray(state.products) ? state.products : []).map((product) => {
+    const definition = PRODUCT_DEFS.find((item) => item.id === product.id)
+    if (!definition || !PRODUCT_PHOTOS[product.id]) return product
+
+    const obsoleteUrls = new Set([`/images/${product.id}.jpg`])
+    if (product.id === 'p3') obsoleteUrls.add('/images/catalog/p3-noir.webp')
+    if (product.id === 'p8') obsoleteUrls.add('/images/catalog/p8-ivoire.webp')
+    if (product.id === 'p9') obsoleteUrls.add('/images/catalog/p9-navy.webp')
+
+    const colors = Array.isArray(product.colors) && product.colors.length
+      ? product.colors
+      : definition.colors
+    const fallback = `/images/${definition.img}`
+    const replaceUrl = (url, color) => obsoleteUrls.has(url)
+      ? photoFor(product.id, color || colors[0] || definition.colors[0], fallback)
+      : url
+
+    const savedImages = Array.isArray(product.images) ? product.images : null
+    const baseImageColor = savedImages?.find((image) =>
+      image.url === product.baseImage && obsoleteUrls.has(image.url)
+    )?.color || colors[0] || definition.colors[0]
+    const baseImage = replaceUrl(product.baseImage, baseImageColor)
+    let changed = baseImage !== product.baseImage
+
+    const images = savedImages?.map((image) => {
+      const url = replaceUrl(image.url, image.color)
+      if (url !== image.url) changed = true
+      return url === image.url ? image : { ...image, url }
+    }) || product.images
+
+    if (!changed) return product
+    return { ...product, baseImage, images }
+  })
+  return { ...state, version: STATE_VERSION, products }
 }
 
 const CUSTOMER_NAMES = ['Yasmina', 'Nour', 'Amel', 'Sofia', 'Lina', 'Rim', 'Houda', 'Chahrazad', 'Imene', 'Dalia', 'Mariam', 'Kawther', 'Fatima', 'Nadia', 'Salima', 'Ines', 'Sarah', 'Leila', 'Aicha', 'Rania']
@@ -206,7 +272,7 @@ function seedOrders() {
 
 function buildSeed() {
   return {
-    version: 1,
+    version: STATE_VERSION,
     lang: 'fr',
     announcement: {
       fr: '✦ Livraison 58 wilayas 🇩🇿 & Europe 🇪🇺 · Aucun remboursement, échange de taille sous 24h sur Alger · WhatsApp 0542 03 48 01',
@@ -259,8 +325,8 @@ function loadState() {
     const raw = localStorage.getItem(KEY)
     if (!raw) return buildSeed()
     const parsed = JSON.parse(raw)
-    if (!parsed || parsed.version !== 1) return buildSeed()
-    return normalizeState(parsed)
+    if (!parsed || (parsed.version !== 1 && parsed.version !== STATE_VERSION)) return buildSeed()
+    return normalizeState(migrateLegacyImages(parsed))
   } catch (e) {
     return buildSeed()
   }

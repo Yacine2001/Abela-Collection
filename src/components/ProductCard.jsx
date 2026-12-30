@@ -36,7 +36,7 @@ export default function ProductCard({ product, colorFilter, onOpen, onToggleFav,
 
   const onScroll = () => {
     const el = trackRef.current
-    if (!el) return
+    if (!el || !el.clientWidth) return
     const i = Math.round(el.scrollLeft / el.clientWidth)
     if (i >= 0 && i < colors.length) {
       const c = colors[i]
@@ -103,7 +103,6 @@ export default function ProductCard({ product, colorFilter, onOpen, onToggleFav,
                 src={imageFor(c)}
                 alt={lang === 'ar' ? product.nameAR : product.nameFR}
                 className="w-full h-full object-cover img-zoom"
-                style={{ filter: colorOf(c).filter }}
               />
             </div>
           ))}

@@ -152,7 +152,6 @@ export default function ProductDetail() {
                       src={im.url}
                       alt={`${name} — ${lang === 'ar' ? colorOf(im.color).ar : colorOf(im.color).fr}`}
                       className="w-full h-full object-cover"
-                      style={{ filter: colorOf(im.color).filter }}
                     />
                   </div>
                 ))}
@@ -170,7 +169,7 @@ export default function ProductDetail() {
                   }`}
                   aria-label={`${lang === 'ar' ? colorOf(im.color).ar : colorOf(im.color).fr} ${i + 1}`}
                 >
-                  <SmartImage src={im.url} alt="" className="w-full h-full object-cover" style={{ filter: colorOf(im.color).filter }} />
+                  <SmartImage src={im.url} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -306,7 +305,6 @@ export default function ProductDetail() {
                       src={p.baseImage}
                       alt={lang === 'ar' ? p.nameAR : p.nameFR}
                       className="w-full h-full object-cover"
-                      style={{ filter: colorOf(p.colors?.[0]).filter }}
                     />
                   </div>
                   <p className="font-display text-base mt-2 leading-tight">{lang === 'ar' ? p.nameAR : p.nameFR}</p>
@@ -343,7 +341,7 @@ const OrderForm = forwardRef(function OrderForm({ product, image, color, size, q
       <h4 className="font-sans text-sm font-medium text-charcoal mb-4">{t(lang, 'order_form_title')}</h4>
 
       <div className="flex items-center gap-3 mb-4 p-3 bg-ivory rounded-md">
-        <SmartImage src={image} alt="" className="w-14 h-16 object-cover rounded-sm" style={{ filter: colorOf(color).filter }} />
+        <SmartImage src={image} alt="" className="w-14 h-16 object-cover rounded-sm" />
         <div className="text-sm">
           <p className="font-medium text-charcoal">{lang === 'ar' ? product.nameAR : product.nameFR}</p>
           <p className="text-muted">

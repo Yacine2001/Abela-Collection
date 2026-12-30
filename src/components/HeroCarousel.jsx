@@ -80,22 +80,22 @@ export default function HeroCarousel() {
         style={{ scrollSnapType: 'x mandatory' }}
       >
         {banners.map((b) => (
-          <div key={b.id} className="relative w-full shrink-0 snap-center h-[58vh] min-h-[380px] max-h-[640px]">
+          <div key={b.id} className="relative w-full shrink-0 snap-center overflow-hidden aspect-[4/5] min-h-[380px] max-h-[480px] md:aspect-[16/7] md:h-[520px] md:min-h-0 md:max-h-none">
             <SmartImage
               src={b.image}
               alt={lang === 'ar' ? b.titleAR : b.titleFR}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent" />
-            <div className="absolute inset-0 flex items-end">
+            <div className="absolute inset-0 flex items-end overflow-hidden">
               <div
                 dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                className="px-6 sm:px-12 pb-14 sm:pb-20 max-w-xl text-ivory text-left rtl:text-right"
+                className="px-4 pb-12 md:px-12 md:pb-20 max-w-full md:max-w-xl text-ivory text-left rtl:text-right"
               >
-                <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-tight mb-2">
+                <h2 className="font-display text-2xl md:text-5xl font-semibold leading-tight mb-1.5 md:mb-2">
                   <IsolatedText>{lang === 'ar' ? b.titleAR : b.titleFR}</IsolatedText>
                 </h2>
-                <p className="text-sm sm:text-base text-ivory/85 mb-5">
+                <p className="text-xs md:text-base text-ivory/85 mb-3 md:mb-5">
                   <IsolatedText>{lang === 'ar' ? b.subAR : b.subFR}</IsolatedText>
                 </p>
                 <a
@@ -104,7 +104,7 @@ export default function HeroCarousel() {
                     e.preventDefault()
                     goCategory(b.link)
                   }}
-                  className="inline-block bg-ivory text-charcoal font-sans text-sm tracking-wide px-6 py-3 rounded-full hover:bg-white transition-colors"
+                  className="inline-block bg-ivory text-charcoal font-sans text-xs md:text-sm tracking-wide px-4 py-2.5 md:px-6 md:py-3 rounded-full hover:bg-white transition-colors"
                 >
                   <IsolatedText>{lang === 'ar' ? b.ctaAR : b.ctaFR}</IsolatedText>
                 </a>
@@ -118,24 +118,24 @@ export default function HeroCarousel() {
         <>
           <button
             onClick={() => go(idxRef.current - 1)}
-            className="absolute ltr:left-3 rtl:right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur flex items-center justify-center text-charcoal hover:bg-ivory"
+            className="hidden md:flex absolute ltr:left-3 rtl:right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur items-center justify-center text-charcoal hover:bg-ivory"
             aria-label="Previous"
           >
             <IconChevronLeft size={20} className="rtl:-scale-x-100" />
           </button>
           <button
             onClick={() => go(idxRef.current + 1)}
-            className="absolute ltr:right-3 rtl:left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur flex items-center justify-center text-charcoal hover:bg-ivory"
+            className="hidden md:flex absolute ltr:right-3 rtl:left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/80 backdrop-blur items-center justify-center text-charcoal hover:bg-ivory"
             aria-label="Next"
           >
             <IconChevronRight size={20} className="rtl:-scale-x-100" />
           </button>
-          <div className="absolute bottom-5 inset-x-0 flex justify-center gap-2" dir="ltr">
+          <div className="absolute bottom-3 md:bottom-5 inset-x-0 flex justify-center gap-1.5 md:gap-2" dir="ltr">
             {banners.map((b, i) => (
               <button
                 key={b.id}
                 onClick={() => go(i)}
-                className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-7 bg-ivory' : 'w-2.5 bg-ivory/50'}`}
+                className={`h-1 md:h-1.5 rounded-full transition-all ${i === idx ? 'w-5 md:w-7 bg-ivory' : 'w-2 md:w-2.5 bg-ivory/50'}`}
                 aria-label={`Slide ${i + 1}`}
               />
             ))}
