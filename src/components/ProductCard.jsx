@@ -84,10 +84,11 @@ export default function ProductCard({ product, colorFilter, onOpen, onToggleFav,
             e.stopPropagation()
             onToggleFav(product.id)
           }}
-          className="absolute top-2.5 ltr:right-2.5 rtl:left-2.5 z-10 w-8 h-8 rounded-full bg-ivory/85 backdrop-blur flex items-center justify-center text-charcoal hover:bg-ivory transition-colors"
+          className="absolute top-2.5 ltr:right-2.5 rtl:left-2.5 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-sm shadow-sm text-charcoal hover:bg-white transition-colors"
           aria-label={t(lang, 'nav_favorites')}
+          aria-pressed={isFav}
         >
-          <IconHeart size={17} filled={isFav} className={isFav ? 'text-charcoal' : ''} />
+          <IconHeart filled={isFav} className={`w-5 h-5 shrink-0 ${isFav ? 'text-[#5E1F2A]' : 'text-charcoal'}`} />
         </button>
 
         <div

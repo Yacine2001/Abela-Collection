@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Heart } from 'lucide-react'
 import { formatDA } from '../utils'
 
 // ---------------------------------------------------------------------------
@@ -215,21 +216,19 @@ export const IconStore = I(
     <path d="M9 19v-5h6v5" />
   </>
 )
-export const IconHeart = ({ filled, ...p }) => (
-  <svg
-    width={p.size || 22}
-    height={p.size || 22}
+export const IconHeart = ({ filled = false, size = 20, className = '' }) => (
+  <Heart
+    width={size}
+    height={size}
     viewBox="0 0 24 24"
     fill={filled ? 'currentColor' : 'none'}
     stroke="currentColor"
-    strokeWidth="1.7"
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={p.className}
+    className={`shrink-0 ${filled ? 'heart-pop' : ''} ${className}`}
     aria-hidden="true"
-  >
-    <path d="M12 20s-7-4.5-9.2-9C1.3 8 2.5 4.7 5.7 4.7c2 0 3.3 1.2 4.3 2.6 1-1.4 2.3-2.6 4.3-2.6 3.2 0 4.4 3.3 2.9 6.3C19 15.5 12 20 12 20z" />
-  </svg>
+  />
 )
 export const IconCart = I(
   <>

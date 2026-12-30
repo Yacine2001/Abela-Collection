@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useStore } from '../store'
 import { t } from '../i18n'
 import HeroCarousel from '../components/HeroCarousel'
+import AbelaAtelier from '../components/AbelaAtelier'
 import CategoryChips from '../components/CategoryChips'
 import ColorFilter from '../components/ColorFilter'
 import ProductGrid from '../components/ProductGrid'
@@ -35,7 +36,7 @@ export default function Storefront() {
     <div className="pb-24 md:pb-12">
       <HeroCarousel />
 
-      <div className="max-w-7xl mx-auto px-4 mt-8">
+      <div id="collection" className="max-w-7xl mx-auto px-4 mt-8 scroll-mt-24">
         <div className="flex flex-col gap-4">
           <CategoryChips selected={category} onSelect={selectCategory} />
           <ColorFilter value={color} onChange={setColor} />
@@ -59,6 +60,7 @@ export default function Storefront() {
           <ProductGrid products={products} colorFilter={color} onOpen={setActiveProduct} />
         </div>
       </div>
+      <AbelaAtelier />
     </div>
   )
 }

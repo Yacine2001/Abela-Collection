@@ -10,6 +10,7 @@ import {
   IconClose,
   IconPlus,
   IconMinus,
+  IconHeart,
   IconWhatsApp,
   IsolatedText,
   toast,
@@ -265,9 +266,11 @@ export default function ProductDetail() {
                   toggleFavorite(product.id)
                   toast(isFav ? t(lang, 'toast_fav_remove') : t(lang, 'toast_fav_add'))
                 }}
-                className="w-full text-sm font-sans py-2 text-muted hover:text-charcoal"
+                aria-pressed={isFav}
+                className="w-full text-sm font-sans py-2 text-muted hover:text-charcoal flex items-center justify-center gap-2"
               >
-                {isFav ? (lang === 'ar' ? 'إزالة من المفضلة' : 'Retirer des favoris') : lang === 'ar' ? 'أضف إلى المفضلة' : 'Ajouter aux favoris'}
+                <IconHeart filled={isFav} className={`w-5 h-5 shrink-0 ${isFav ? 'text-[#5E1F2A]' : 'text-charcoal'}`} />
+                <span>{isFav ? (lang === 'ar' ? 'إزالة من المفضلة' : 'Retirer des favoris') : lang === 'ar' ? 'أضف إلى المفضلة' : 'Ajouter aux favoris'}</span>
               </button>
             </div>
 

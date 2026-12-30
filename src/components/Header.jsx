@@ -38,7 +38,7 @@ export default function Header() {
               className="relative p-2 rounded-full hover:bg-cream transition-colors"
               aria-label={t(lang, 'nav_favorites')}
             >
-              <IconHeart size={21} />
+              <IconHeart filled={favCount > 0} className={`w-5 h-5 shrink-0 ${favCount > 0 ? 'text-[#5E1F2A]' : 'text-charcoal'}`} />
               {favCount > 0 && <Badge n={favCount} />}
             </Link>
             <Link

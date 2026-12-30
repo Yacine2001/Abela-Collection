@@ -57,6 +57,14 @@ const BANNERS = [
   },
 ]
 
+const ATELIER_DEFAULT = {
+  image: '/Abela%20Atelier.png',
+  headingFR: 'Abela Atelier — Façonné avec passion',
+  headingAR: 'أتيليه أبيلا — صُنع بشغف وحب',
+  storyFR: "Créée par Abela Asma, Abela Collection est née d'une passion pour la couture et l'élégance féminine algérienne. Chaque caftan, robe et création est imaginé et confectionné avec soin dans notre atelier pour sublimer chaque femme — livré dans les 58 wilayas et en Europe.",
+  storyAR: 'تأسست أبيلا كوليكشن على يد أسماء أبيلا انطلاقاً من شغف حقيقي بالخياطة والأناقة النسائية الجزائرية. كل قفطان وفستان يُصمم ويُخاط بعناية في الأتيليه الخاص بنا ليمنحكِ إطلالة راقية، مع التوصيل إلى 58 ولاية وأوروبا.',
+}
+
 const sampleReview = (id, name, rating, commentFR, commentAR) => ({
   id,
   name,
@@ -302,6 +310,7 @@ function buildSeed() {
       fr: '✦ Livraison 58 wilayas 🇩🇿 & Europe 🇪🇺 · Aucun remboursement, échange de taille sous 24h sur Alger · WhatsApp 0542 03 48 01',
       ar: '✦ توصيل 58 ولاية 🇩🇿 و أوروبا 🇪🇺 · لا يوجد استرداد للمال، استبدال المقاس خلال 24 ساعة في مدينة الجزائر · واتساب 0542 03 48 01',
     },
+    atelier: { ...ATELIER_DEFAULT },
     banners: BANNERS,
     categories: CATEGORIES,
     products: buildProducts(),
@@ -334,6 +343,10 @@ function normalizeState(parsed) {
     announcement: {
       fr: parsed.announcement?.fr || '',
       ar: parsed.announcement?.ar || '',
+    },
+    atelier: {
+      ...ATELIER_DEFAULT,
+      ...(parsed.atelier || {}),
     },
     categories: Array.isArray(parsed.categories) ? parsed.categories : [],
     banners: Array.isArray(parsed.banners) ? parsed.banners : [],
@@ -538,6 +551,7 @@ export function StoreProvider({ children }) {
 
   // ---- Announcement ------------------------------------------------------
   const setAnnouncement = (patch) => setState((s) => ({ ...s, announcement: { ...s.announcement, ...patch } }))
+  const updateAtelier = (patch) => setState((s) => ({ ...s, atelier: { ...s.atelier, ...patch } }))
 
   const resetDemo = () => setState(buildSeed())
 
@@ -568,6 +582,7 @@ export function StoreProvider({ children }) {
     deleteBanner,
     reorderBanner,
     setAnnouncement,
+    updateAtelier,
     resetDemo,
   }
 
