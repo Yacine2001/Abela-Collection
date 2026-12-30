@@ -6,8 +6,11 @@ import { imageFileToDataUrl } from './imageUpload'
 
 const IMG_PRESETS = [
   '/images/hero1.jpg', '/images/hero2.jpg', '/images/hero3.jpg',
-  '/images/p1.jpg', '/images/p2.jpg', '/images/p3.jpg', '/images/p4.jpg', '/images/p5.jpg',
-  '/images/p6.jpg', '/images/p7.jpg', '/images/p8.jpg', '/images/p9.jpg', '/images/p10.jpg',
+  '/images/catalog/p1-ivoire.jpg', '/images/catalog/p2-vert.jpg',
+  '/images/catalog/p3-noir.jpg', '/images/catalog/p4-bleu.jpg',
+  '/images/catalog/p5-beige.jpg', '/images/catalog/p6-champagne.jpg',
+  '/images/catalog/p7-bordeaux.jpg', '/images/catalog/p8-rose.jpg',
+  '/images/catalog/p9-navy.jpg', '/images/catalog/p10-blanc.jpg',
 ]
 
 export default function AdminBanners() {

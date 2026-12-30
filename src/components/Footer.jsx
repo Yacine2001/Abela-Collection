@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="bg-charcoal text-ivory mt-16 pb-24 md:pb-0">
       <div className="max-w-7xl mx-auto px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo size={40} inverse />
+          <Logo imageClassName="h-20 md:h-24" className="shrink-0 rounded-full bg-white" />
           <p className="mt-4 text-sm text-ivory/70 leading-relaxed max-w-xs rtl:text-right">
             <IsolatedText>{t(lang, 'tagline')}</IsolatedText>
           </p>

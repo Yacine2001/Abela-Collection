@@ -15,8 +15,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur border-b border-sand/70">
       <div className="flex items-center justify-between px-4 h-14 max-w-7xl mx-auto">
-        <Link to="/" aria-label="Abela Collection" className="flex items-center">
-          <Logo size={36} />
+        <Link to="/" aria-label="Abela Collection" className="flex items-center shrink-0">
+          <Logo className="mix-blend-multiply" />
         </Link>
 
         <div className="flex items-center gap-1.5 sm:gap-3">

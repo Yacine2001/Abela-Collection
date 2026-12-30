@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useStore } from '../store'
 import { t } from '../i18n'
-import { COLOR_LIST, colorOf, formatDA, uid } from '../utils'
+import { COLOR_LIST, formatDA, uid } from '../utils'
 import {
   Modal,
   SmartImage,
@@ -17,8 +17,11 @@ import {
 import { imageFileToDataUrl } from './imageUpload'
 
 const IMAGE_PRESETS = [
-  '/images/p1.jpg', '/images/p2.jpg', '/images/p3.jpg', '/images/p4.jpg', '/images/p5.jpg',
-  '/images/p6.jpg', '/images/p7.jpg', '/images/p8.jpg', '/images/p9.jpg', '/images/p10.jpg',
+  '/images/catalog/p1-ivoire.jpg', '/images/catalog/p2-vert.jpg',
+  '/images/catalog/p3-noir.jpg', '/images/catalog/p4-bleu.jpg',
+  '/images/catalog/p5-beige.jpg', '/images/catalog/p6-champagne.jpg',
+  '/images/catalog/p7-bordeaux.jpg', '/images/catalog/p8-rose.jpg',
+  '/images/catalog/p9-navy.jpg', '/images/catalog/p10-blanc.jpg',
 ]
 
 export default function AdminCatalogue() {
@@ -88,7 +91,7 @@ export default function AdminCatalogue() {
             return (
               <div key={product.id} className="bg-ivory border border-sand rounded-xl p-3 flex gap-3">
                 <div className="w-16 h-20 rounded-sm overflow-hidden bg-cream shrink-0">
-                  <SmartImage src={product.baseImage} alt="" className="w-full h-full object-cover" style={{ filter: colorOf(product.colors?.[0]).filter }} />
+                  <SmartImage src={product.baseImage} alt="" className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-display text-lg leading-tight truncate">{lang === 'ar' ? product.nameAR : product.nameFR}</p>
@@ -294,7 +297,7 @@ function ProductForm({ product, lang, onClose, onSave }) {
             {form.images.map((image) => (
               <div key={image.id} className="flex items-center gap-2 flex-wrap bg-cream/40 rounded-md p-2">
                 <div className="w-12 h-14 rounded-sm overflow-hidden bg-cream shrink-0">
-                  <SmartImage src={image.url} alt="" className="w-full h-full object-cover" style={{ filter: colorOf(image.color).filter }} />
+                  <SmartImage src={image.url} alt="" className="w-full h-full object-cover" />
                 </div>
                 <input list="product-image-presets" value={image.url} onChange={(e) => updateImage(image.id, { url: e.target.value })} placeholder={t(lang, 'admin_image_url')} dir="ltr"
                 className="flex-1 min-w-[150px] px-2 py-1.5 rounded border border-sand text-sm ltr-num" />

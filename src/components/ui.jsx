@@ -2,32 +2,18 @@ import React, { useEffect, useState } from 'react'
 import { formatDA } from '../utils'
 
 // ---------------------------------------------------------------------------
-// Logo — minimalist mark: white circular badge with a sleek female silhouette
-// above the wordmark "ABELA Collection" in black serif.
+// Exact uploaded brand artwork. The file is copied byte-for-byte into public/
+// and is never redesigned, recolored, stretched, or clipped by the component.
 // ---------------------------------------------------------------------------
-export function Logo({ size = 38, showWord = true, className = '', inverse = false }) {
+export const BRAND_LOGO_SRC = '/Brand%20Logo.png'
+
+export function Logo({ className = '', imageClassName = 'h-10 md:h-12' }) {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      <svg width={size} height={size} viewBox="0 0 64 64" className="shrink-0" aria-hidden="true">
-        <circle cx="32" cy="32" r="30.5" fill="#ffffff" stroke="#16140f" strokeWidth="1.4" />
-        <g fill="#16140f">
-          <circle cx="32" cy="18.5" r="3.4" />
-          <path
-            d="M32 22.6 C28.4 22.6 25.6 24.8 24.6 27.8 L19.4 45.4 C19 46.8 20.4 48 22 48 L42 48 C43.6 48 45 46.8 44.6 45.4 L39.4 27.8 C38.4 24.8 35.6 22.6 32 22.6 Z"
-          />
-        </g>
-      </svg>
-      {showWord && (
-        <span dir="ltr" className="leading-none select-none">
-          <span className={`font-display font-semibold text-[19px] tracking-wide block -mb-0.5 ${inverse ? 'text-ivory' : 'text-charcoal'}`}>
-            A<span className="relative inline-block">B<svg width="9" height="13" viewBox="0 0 12 18" className="absolute -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"><circle cx="6" cy="3" r="2" fill={inverse ? '#FBF9F4' : '#16140F'} /><path d="M6 6C4.8 6 4 7 3.8 8.2L2.5 15.5C2.3 16.5 3 17 4 17H8C9 17 9.7 16.5 9.5 15.5L8.2 8.2C8 7 7.2 6 6 6Z" fill={inverse ? '#FBF9F4' : '#16140F'} /></svg></span>ELA
-          </span>
-          <span className={`font-sans text-[9px] tracking-[0.42em] uppercase block ${inverse ? 'text-ivory/70' : 'text-charcoal/70'}`}>
-            Collection
-          </span>
-        </span>
-      )}
-    </div>
+    <img
+      src={BRAND_LOGO_SRC}
+      alt="ABELA Collection"
+      className={`w-auto object-contain ${imageClassName} ${className}`}
+    />
   )
 }
 
@@ -104,13 +90,12 @@ export function SmartImage({ src, alt, className = '', style }) {
   useEffect(() => setErr(false), [src])
   if (err || !src) {
     return (
-      <div
-        className={`flex items-center justify-center bg-gradient-to-br from-cream to-sand ${className}`}
+      <img
+        src="/images/catalog/p1-ivoire.jpg"
+        alt={alt || 'ABELA Collection editorial'}
+        className={className}
         style={style}
-        aria-label={alt}
-      >
-        <span className="font-display text-charcoal/30 text-sm px-4 text-center">{alt}</span>
-      </div>
+      />
     )
   }
   return (

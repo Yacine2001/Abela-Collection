@@ -1,4 +1,4 @@
-// Shared utilities: currency formatting, color tints, date helpers, seeded RNG.
+// Shared utilities: currency formatting, color labels/swatches, dates, seeded RNG.
 
 // Western-Arabic digits with thin-space thousands separators (used everywhere so
 // prices read identically in FR and AR). The LTR lock is applied by the <Price/> component.
@@ -20,26 +20,26 @@ export function discountPct(original, sale) {
 }
 
 // ---- Color variants -------------------------------------------------------
-// Each color carries a CSS filter used to "tint" the shared editorial photo so
-// the prototype can show every colourway without generating dozens of photos.
+// Swatch metadata only. Product imagery comes from distinct editorial files;
+// colours are never applied as CSS filters or flat replacement slides.
 export const COLORS = {
-  ivoire: { id: 'ivoire', fr: 'Ivoire', ar: 'عاجي', hex: '#E9E2D0', filter: 'none' },
-  blanc: { id: 'blanc', fr: 'Blanc', ar: 'أبيض', hex: '#F7F4EE', filter: 'brightness(1.06) contrast(0.95) saturate(0.45)' },
-  noir: { id: 'noir', fr: 'Noir', ar: 'أسود', hex: '#1B1B1B', filter: 'brightness(0.34) contrast(1.08) saturate(0.25) grayscale(0.25)' },
-  bleu: { id: 'bleu', fr: 'Bleu nuit', ar: 'أزرق ليلي', hex: '#243B66', filter: 'sepia(1) hue-rotate(195deg) saturate(2.4) brightness(0.85)' },
-  bleu_ciel: { id: 'bleu_ciel', fr: 'Bleu ciel', ar: 'أزرق سماوي', hex: '#9CC0E0', filter: 'sepia(1) hue-rotate(185deg) saturate(1.6) brightness(1.06)' },
-  rose: { id: 'rose', fr: 'Rose', ar: 'وردي', hex: '#E2B7C0', filter: 'sepia(1) hue-rotate(300deg) saturate(1.5) brightness(1.05)' },
-  rouge: { id: 'rouge', fr: 'Rouge', ar: 'أحمر', hex: '#9E2B2B', filter: 'sepia(1) hue-rotate(330deg) saturate(3) brightness(0.9)' },
-  bordeaux: { id: 'bordeaux', fr: 'Bordeaux', ar: 'بوردو', hex: '#5E1F2A', filter: 'sepia(1) hue-rotate(340deg) saturate(2.6) brightness(0.7)' },
-  vert: { id: 'vert', fr: 'Vert', ar: 'أخضر', hex: '#2E5E45', filter: 'sepia(1) hue-rotate(90deg) saturate(2) brightness(0.9)' },
-  vert_sauge: { id: 'vert_sauge', fr: 'Vert sauge', ar: 'أخضر مريمي', hex: '#9CAE8E', filter: 'sepia(1) hue-rotate(70deg) saturate(1.4) brightness(1.05)' },
-  champagne: { id: 'champagne', fr: 'Champagne', ar: 'شامبانيا', hex: '#D8C49A', filter: 'sepia(0.7) saturate(1.4) hue-rotate(15deg) brightness(1.05)' },
-  beige: { id: 'beige', fr: 'Beige', ar: 'بيج', hex: '#D9C9AE', filter: 'sepia(0.5) saturate(1.2) brightness(1.02)' },
-  gris: { id: 'gris', fr: 'Gris', ar: 'رمادي', hex: '#9A968C', filter: 'grayscale(0.8) brightness(0.95)' },
-  navy: { id: 'navy', fr: 'Navy', ar: 'كحلي', hex: '#1F2A44', filter: 'sepia(1) hue-rotate(205deg) saturate(2) brightness(0.7)' },
-  terracotta: { id: 'terracotta', fr: 'Terracotta', ar: 'تيراكوتا', hex: '#B5654A', filter: 'sepia(1) hue-rotate(350deg) saturate(1.8) brightness(0.95)' },
-  argent: { id: 'argent', fr: 'Argent', ar: 'فضي', hex: '#C9C9CE', filter: 'grayscale(1) brightness(1.1)' },
-  prune: { id: 'prune', fr: 'Prune', ar: 'برقوقي', hex: '#4A2740', filter: 'sepia(1) hue-rotate(310deg) saturate(1.8) brightness(0.7)' },
+  ivoire: { id: 'ivoire', fr: 'Ivoire', ar: 'عاجي', hex: '#E9E2D0' },
+  blanc: { id: 'blanc', fr: 'Blanc', ar: 'أبيض', hex: '#F7F4EE' },
+  noir: { id: 'noir', fr: 'Noir', ar: 'أسود', hex: '#1B1B1B' },
+  bleu: { id: 'bleu', fr: 'Bleu nuit', ar: 'أزرق ليلي', hex: '#243B66' },
+  bleu_ciel: { id: 'bleu_ciel', fr: 'Bleu ciel', ar: 'أزرق سماوي', hex: '#9CC0E0' },
+  rose: { id: 'rose', fr: 'Rose', ar: 'وردي', hex: '#E2B7C0' },
+  rouge: { id: 'rouge', fr: 'Rouge', ar: 'أحمر', hex: '#9E2B2B' },
+  bordeaux: { id: 'bordeaux', fr: 'Bordeaux', ar: 'بوردو', hex: '#5E1F2A' },
+  vert: { id: 'vert', fr: 'Vert', ar: 'أخضر', hex: '#2E5E45' },
+  vert_sauge: { id: 'vert_sauge', fr: 'Vert sauge', ar: 'أخضر مريمي', hex: '#9CAE8E' },
+  champagne: { id: 'champagne', fr: 'Champagne', ar: 'شامبانيا', hex: '#D8C49A' },
+  beige: { id: 'beige', fr: 'Beige', ar: 'بيج', hex: '#D9C9AE' },
+  gris: { id: 'gris', fr: 'Gris', ar: 'رمادي', hex: '#9A968C' },
+  navy: { id: 'navy', fr: 'Navy', ar: 'كحلي', hex: '#1F2A44' },
+  terracotta: { id: 'terracotta', fr: 'Terracotta', ar: 'تيراكوتا', hex: '#B5654A' },
+  argent: { id: 'argent', fr: 'Argent', ar: 'فضي', hex: '#C9C9CE' },
+  prune: { id: 'prune', fr: 'Prune', ar: 'برقوقي', hex: '#4A2740' },
 }
 
 export const COLOR_LIST = Object.values(COLORS)
