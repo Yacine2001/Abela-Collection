@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useStore } from '../store'
@@ -114,8 +115,11 @@ export default function NavigationMenu() {
 
   useEffect(() => {
     if (!open) return undefined
-    document.body.classList.add('scroll-lock')
-    return () => document.body.classList.remove('scroll-lock')
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
   }, [open])
 
   useEffect(() => {
@@ -233,98 +237,98 @@ export default function NavigationMenu() {
         </div>
       </nav>
 
-      <div
-        className={`navigation-drawer-layer fixed inset-0 z-[70] overflow-hidden lg:hidden ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
-        data-open={open}
-        aria-hidden={!open}
-        inert={open ? undefined : 'true'}
-      >
-        <button
-          type="button"
-          tabIndex={open ? 0 : -1}
-          onClick={closeMenus}
-          className={`absolute inset-0 h-full w-full bg-charcoal/30 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
-          aria-label={t(lang, 'nav_close_menu')}
-        />
-        <aside
-          id="site-menu-drawer"
-          dir={isAr ? 'rtl' : 'ltr'}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(lang, 'nav_menu')}
-          className={`absolute inset-y-0 ${isAr ? 'right-0' : 'left-0'} flex w-[min(88vw,22rem)] max-w-full flex-col border-sand bg-ivory shadow-soft transition-transform duration-300 ease-out ${
-            open ? 'translate-x-0' : isAr ? 'translate-x-full' : '-translate-x-full'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-4 border-b border-sand px-5 py-4">
-            <div>
-              <p className="font-display text-2xl text-charcoal">{t(lang, 'brand')}</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-gold">
-                {t(lang, 'nav_sections')}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={closeMenus}
-              className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-full border border-sand text-charcoal hover:bg-cream transition-colors"
-              aria-label={t(lang, 'nav_close_menu')}
+      {typeof document !== 'undefined' && document.body
+        ? createPortal(
+            <div
+              className={`navigation-drawer-layer lg:hidden ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+              data-open={open}
+              aria-hidden={!open}
+              inert={open ? undefined : 'true'}
             >
-              <X size={20} strokeWidth={1.6} className="w-5 h-5 shrink-0" />
-            </button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto px-5 py-5">
-            <section aria-labelledby="drawer-sections-title">
-              <h2 id="drawer-sections-title" className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                {t(lang, 'nav_sections')}
-              </h2>
-              <div className="mt-3 space-y-1">
-                <Link to="/" onClick={goToCatalogue} className={drawerLink}>
-                  {t(lang, 'nav_boutique')}
-                </Link>
-                <Link to={atelierPath} onClick={goToAtelier} className={drawerLink}>
-                  {t(lang, 'nav_atelier')}
-                </Link>
-                <Link to="/favorites" onClick={closeMenus} className={drawerLink}>
-                  {t(lang, 'nav_favorites')}
-                </Link>
-                <Link to="/cart" onClick={closeMenus} className={drawerLink}>
-                  {t(lang, 'nav_cart')}
-                </Link>
-                <div className="px-3 py-2.5">
-                  <p className="text-sm font-medium text-charcoal">{t(lang, 'nav_contact')}</p>
-                  <ContactLinks onNavigate={closeMenus} className="mt-1 flex flex-col gap-1" />
-                </div>
-              </div>
-            </section>
-
-            <section className="mt-6 border-t border-sand pt-5" aria-labelledby="drawer-categories-title">
-              <h2 id="drawer-categories-title" className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                {t(lang, 'nav_categories')}
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => selectCategory('all')}
-                  className="rounded-full border border-sand px-3 py-2 text-xs text-charcoal hover:border-charcoal hover:bg-cream transition-colors"
-                >
-                  {t(lang, 'filter_all')}
-                </button>
-                {cats.map((category) => (
+              <button
+                type="button"
+                tabIndex={open ? 0 : -1}
+                onClick={closeMenus}
+                className={`fixed inset-0 z-[90] bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+                aria-label={t(lang, 'nav_close_menu')}
+              />
+              <aside
+                id="site-menu-drawer"
+                dir={isAr ? 'rtl' : 'ltr'}
+                role="dialog"
+                aria-modal="true"
+                aria-label={t(lang, 'nav_menu')}
+                className={`fixed top-0 bottom-0 z-[100] w-[82vw] max-w-[320px] h-[100dvh] bg-white shadow-2xl flex flex-col ${isAr ? 'right-0' : 'left-0'} transition-transform duration-300 ease-out ${
+                  open ? 'translate-x-0' : isAr ? 'translate-x-full' : '-translate-x-full'
+                }`}
+              >
+                <div className="flex shrink-0 items-center justify-between gap-4 border-b border-sand bg-white px-5 py-4">
+                  <img src="/Brand%20Logo.png" alt="ABELA Collection" className="h-12 w-auto object-contain" />
                   <button
                     type="button"
-                    key={category.id}
-                    onClick={() => selectCategory(category.id)}
-                    className="rounded-full border border-sand px-3 py-2 text-xs text-charcoal hover:border-charcoal hover:bg-cream transition-colors"
+                    onClick={closeMenus}
+                    className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-full border border-sand text-charcoal hover:bg-cream transition-colors"
+                    aria-label={t(lang, 'nav_close_menu')}
                   >
-                    {isAr ? category.ar : category.fr}
+                    <X size={20} strokeWidth={1.6} className="w-5 h-5 shrink-0" />
                   </button>
-                ))}
-              </div>
-            </section>
-          </div>
-        </aside>
-      </div>
+                </div>
+
+                <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 space-y-6 pb-24">
+                  <section aria-labelledby="drawer-sections-title">
+                    <h2 id="drawer-sections-title" className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                      {t(lang, 'nav_sections')}
+                    </h2>
+                    <div className="mt-3 space-y-1">
+                      <Link to="/" onClick={goToCatalogue} className={drawerLink}>
+                        {t(lang, 'nav_boutique')}
+                      </Link>
+                      <Link to={atelierPath} onClick={goToAtelier} className={drawerLink}>
+                        {t(lang, 'nav_atelier')}
+                      </Link>
+                      <Link to="/favorites" onClick={closeMenus} className={drawerLink}>
+                        {t(lang, 'nav_favorites')}
+                      </Link>
+                      <Link to="/cart" onClick={closeMenus} className={drawerLink}>
+                        {t(lang, 'nav_cart')}
+                      </Link>
+                      <div className="px-3 py-2.5">
+                        <p className="text-sm font-medium text-charcoal">{t(lang, 'nav_contact')}</p>
+                        <ContactLinks onNavigate={closeMenus} className="mt-1 flex flex-col gap-1" />
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="border-t border-sand pt-5" aria-labelledby="drawer-categories-title">
+                    <h2 id="drawer-categories-title" className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                      {t(lang, 'nav_categories')}
+                    </h2>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => selectCategory('all')}
+                        className="rounded-full border border-sand px-3 py-2 text-xs text-charcoal hover:border-charcoal hover:bg-cream transition-colors"
+                      >
+                        {t(lang, 'filter_all')}
+                      </button>
+                      {cats.map((category) => (
+                        <button
+                          type="button"
+                          key={category.id}
+                          onClick={() => selectCategory(category.id)}
+                          className="rounded-full border border-sand px-3 py-2 text-xs text-charcoal hover:border-charcoal hover:bg-cream transition-colors"
+                        >
+                          {isAr ? category.ar : category.fr}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              </aside>
+            </div>,
+            document.body
+          )
+        : null}
     </>
   )
 }
