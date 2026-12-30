@@ -19,7 +19,8 @@ const BANNERS = [
   {
     id: 'b1',
     order: 0,
-    image: '/images/hero1.jpg',
+    image: '/images/hero-desktop-1.jpg',
+    mobileImage: '/images/hero-mobile-1.jpg',
     titleFR: 'La Collection Printemps',
     titleAR: 'مجموعة الربيع',
     subFR: 'Élégance algérienne, faite avec passion et amour.',
@@ -31,7 +32,8 @@ const BANNERS = [
   {
     id: 'b2',
     order: 1,
-    image: '/images/hero2.jpg',
+    image: '/images/hero-desktop-2.jpg',
+    mobileImage: '/images/hero-mobile-2.jpg',
     titleFR: 'Soirée & Élégance',
     titleAR: 'سهرة وأناقة',
     subFR: 'Brillez lors de vos plus belles soirées.',
@@ -43,7 +45,8 @@ const BANNERS = [
   {
     id: 'b3',
     order: 2,
-    image: '/images/hero3.jpg',
+    image: '/images/hero-desktop-3.jpg',
+    mobileImage: '/images/hero-mobile-3.jpg',
     titleFR: 'Livraison 58 Wilayas',
     titleAR: 'توصيل 58 ولاية',
     subFR: 'Commandez où que vous soyez en Algérie.',
@@ -204,6 +207,27 @@ function migrateLegacyImages(state) {
   return { ...state, version: STATE_VERSION, products }
 }
 
+const DEFAULT_BANNER_ASSETS = {
+  b1: { legacy: '/images/hero1.jpg', desktop: '/images/hero-desktop-1.jpg', mobile: '/images/hero-mobile-1.jpg' },
+  b2: { legacy: '/images/hero2.jpg', desktop: '/images/hero-desktop-2.jpg', mobile: '/images/hero-mobile-2.jpg' },
+  b3: { legacy: '/images/hero3.jpg', desktop: '/images/hero-desktop-3.jpg', mobile: '/images/hero-mobile-3.jpg' },
+}
+
+// Refresh only the original seed banner URLs. Owner-edited banners keep their
+// own artwork and continue to use the same image on both breakpoints.
+function migrateLegacyBanners(state) {
+  const banners = (Array.isArray(state.banners) ? state.banners : []).map((banner) => {
+    const assets = DEFAULT_BANNER_ASSETS[banner.id]
+    if (!assets || ![assets.legacy, assets.desktop].includes(banner.image)) return banner
+    return {
+      ...banner,
+      image: assets.desktop,
+      mobileImage: banner.mobileImage || assets.mobile,
+    }
+  })
+  return { ...state, banners }
+}
+
 const CUSTOMER_NAMES = ['Yasmina', 'Nour', 'Amel', 'Sofia', 'Lina', 'Rim', 'Houda', 'Chahrazad', 'Imene', 'Dalia', 'Mariam', 'Kawther', 'Fatima', 'Nadia', 'Salima', 'Ines', 'Sarah', 'Leila', 'Aicha', 'Rania']
 const COMMUNES = ['Bab El Oued', 'Hydra', 'Kouba', 'Birkhadem', 'Chéraga', 'Centre-ville', 'Bab Ezzouar', 'Hussein Dey', 'Staoueli', 'El Madina', 'Oued Smar', 'Dely Ibrahim', 'Béjaïa', 'Oran Centre', 'Constantine', 'Sétif']
 
@@ -326,7 +350,7 @@ function loadState() {
     if (!raw) return buildSeed()
     const parsed = JSON.parse(raw)
     if (!parsed || (parsed.version !== 1 && parsed.version !== STATE_VERSION)) return buildSeed()
-    return normalizeState(migrateLegacyImages(parsed))
+    return normalizeState(migrateLegacyBanners(migrateLegacyImages(parsed)))
   } catch (e) {
     return buildSeed()
   }

@@ -83,12 +83,12 @@ export function Stars({ value = 0, size = 15, className = '' }) {
 }
 
 // ---------------------------------------------------------------------------
-// Smart image with graceful fallback (prototype placeholder)
+// Smart image with optional mobile artwork and graceful fallback
 // ---------------------------------------------------------------------------
-export function SmartImage({ src, alt, className = '', style }) {
+export function SmartImage({ src, alt, className = '', style, mobileSrc }) {
   const [err, setErr] = useState(false)
-  useEffect(() => setErr(false), [src])
-  if (err || !src) {
+  useEffect(() => setErr(false), [src, mobileSrc])
+  if (err || (!src && !mobileSrc)) {
     return (
       <img
         src="/images/catalog/p1-ivoire.jpg"
@@ -98,15 +98,24 @@ export function SmartImage({ src, alt, className = '', style }) {
       />
     )
   }
-  return (
+
+  const image = (
     <img
-      src={src}
+      src={mobileSrc || src}
       alt={alt}
       loading="lazy"
       onError={() => setErr(true)}
       className={className}
       style={style}
     />
+  )
+
+  if (!src || !mobileSrc) return image
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={src} />
+      {image}
+    </picture>
   )
 }
 

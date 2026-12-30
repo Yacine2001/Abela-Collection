@@ -80,17 +80,18 @@ export default function HeroCarousel() {
         style={{ scrollSnapType: 'x mandatory' }}
       >
         {banners.map((b) => (
-          <div key={b.id} className="relative w-full shrink-0 snap-center overflow-hidden aspect-[4/5] min-h-[380px] max-h-[480px] md:aspect-[16/7] md:h-[520px] md:min-h-0 md:max-h-none">
+          <div key={b.id} className="relative w-full shrink-0 snap-center overflow-hidden aspect-[4/5] md:aspect-[16/7] md:h-[520px]">
             <SmartImage
               src={b.image}
+              mobileSrc={b.mobileImage}
               alt={lang === 'ar' ? b.titleAR : b.titleFR}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-top md:object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent" />
-            <div className="absolute inset-0 flex items-end overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+            <div className="absolute inset-0 flex items-end overflow-hidden md:justify-end">
               <div
                 dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                className="px-4 pb-12 md:px-12 md:pb-20 max-w-full md:max-w-xl text-ivory text-left rtl:text-right"
+                className="px-4 pb-12 md:px-12 md:pb-20 max-w-full md:max-w-xl text-ivory text-left rtl:text-right md:text-right"
               >
                 <h2 className="font-display text-2xl md:text-5xl font-semibold leading-tight mb-1.5 md:mb-2">
                   <IsolatedText>{lang === 'ar' ? b.titleAR : b.titleFR}</IsolatedText>
