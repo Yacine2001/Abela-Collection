@@ -21,7 +21,7 @@ export default function AbelaAtelier() {
   }
 
   return (
-    <section aria-labelledby="abela-atelier-title" className="mt-16 border-t border-sand bg-cream/35">
+    <section id="abela-atelier" aria-labelledby="abela-atelier-title" className="mt-16 border-t border-sand bg-cream/35 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 py-10 md:py-16">
         <div dir={isAr ? 'rtl' : 'ltr'} className="grid gap-8 md:grid-cols-2 md:items-center">
           <div className="aspect-[4/5] w-full overflow-hidden rounded-sm bg-ivory">

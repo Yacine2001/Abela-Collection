@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import React, { useEffect, useMemo, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store'
 import { t } from '../i18n'
 import HeroCarousel from '../components/HeroCarousel'
@@ -13,6 +13,8 @@ export default function Storefront() {
   const { state, setActiveProduct } = useStore()
   const lang = state.lang
   const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const scrollTarget = location.state?.scrollTo
   const rawCategory = searchParams.get('category') || 'all'
   const category = rawCategory === 'cat_nouv' ? 'new' : rawCategory
   const [color, setColor] = useState(null)
@@ -21,6 +23,14 @@ export default function Storefront() {
   const selectCategory = (id) => {
     setSearchParams(id === 'all' ? {} : { category: id })
   }
+
+  useEffect(() => {
+    if (!scrollTarget) return undefined
+    const timer = window.setTimeout(() => {
+      document.getElementById(scrollTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 60)
+    return () => window.clearTimeout(timer)
+  }, [location.key, scrollTarget])
 
   const products = useMemo(() => {
     let list = state.products
